@@ -1,0 +1,11 @@
+DHCP Server Config auf Router:
+ip dhcp pool $NAME
+    network $IP $SNM
+    default-router $Router-IP
+    domain-name prod.xyz.at
+
+    ip dhcp excluded-address $IPRangeAnfang $IPRangeEnde
+
+    Router IP conf:
+    giga 0/0 192.168.1.0
+    giga 0/1 10.1.1.0
