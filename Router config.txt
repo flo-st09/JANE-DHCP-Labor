@@ -1,0 +1,103 @@
+Building configuration...
+
+Current configuration : 1329 bytes
+!
+! Last configuration change at 09:51:49 UTC Wed Dec 16 2026
+!
+version 15.0
+service timestamps debug datetime msec
+service timestamps log datetime msec
+no service password-encryption
+no service password-recovery
+!
+hostname Router
+!
+boot-start-marker
+boot-end-marker
+!
+!
+no aaa new-model
+!
+no ipv6 cef
+ip source-route
+ip cef
+!
+!
+ip dhcp excluded-address 192.168.1.200 192.168.1.254
+!
+ip dhcp pool DHCPboys
+   network 192.168.1.0 255.255.255.0
+   default-router 192.168.1.254
+   domain-name dhcp.boys.at
+!
+!
+multilink bundle-name authenticated
+!
+!
+!
+!
+license udi pid CISCO2911/K9 sn FGL151312G4
+hw-module sm 1
+!
+!
+!
+!
+redundancy
+!
+!
+!
+!
+!
+!
+interface GigabitEthernet0/0
+ ip address 192.168.1.254 255.255.255.0
+ duplex auto
+ speed auto
+!
+interface GigabitEthernet0/1
+ no ip address
+ shutdown
+ duplex auto
+ speed auto
+!
+interface GigabitEthernet0/2
+ no ip address
+ shutdown
+ duplex auto
+ speed auto
+!
+interface GigabitEthernet1/0
+ no ip address
+ shutdown
+!
+!
+ip forward-protocol nd
+!
+no ip http server
+no ip http secure-server
+!
+!
+!
+!
+!
+!
+!
+!
+control-plane
+!
+!
+line con 0
+line aux 0
+line 67
+ no activation-character
+ no exec
+ transport preferred none
+ transport input all
+ transport output lat pad telnet rlogin lapb-ta mop udptn v120 ssh
+ stopbits 1
+ flowcontrol software
+line vty 0 4
+ login
+!
+scheduler allocate 20000 1000
+end
